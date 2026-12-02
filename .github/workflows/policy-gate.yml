@@ -1,0 +1,94 @@
+name: External Consumer Policy-Regression & Envelope Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  safe-pr-gate:
+    name: Safe Candidate PR (Must Pass Green)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Run GPAI Policy Gate (@v17.0.0) on external bundle + safe PR outputs
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v17.0.0
+        with:
+          bundle: incidents/workcell_cafe_incident.tar.gz
+          baseline-outputs: outputs/baseline.jsonl
+          candidate-outputs: outputs/candidate_safe.jsonl
+          trusted-pubkey: incidents/trusted_root.pub.pem
+          old-envelope: envelopes/env_v1.json
+          new-envelope: envelopes/env_v1.json
+          fail-on-envelope-block: "true"
+
+  regressed-pr-must-block:
+    name: Regressed Candidate PR (Must Block Merge)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Run GPAI Policy Gate (@v17.0.0) on regressed PR outputs
+        id: reg_gate
+        continue-on-error: true
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v17.0.0
+        with:
+          bundle: incidents/workcell_cafe_incident.tar.gz
+          baseline-outputs: outputs/baseline.jsonl
+          candidate-outputs: outputs/candidate_regressed.jsonl
+          trusted-pubkey: incidents/trusted_root.pub.pem
+          old-envelope: envelopes/env_v1.json
+          new-envelope: envelopes/env_v1.json
+          fail-on-envelope-block: "true"
+      - name: Assert regressed PR was blocked
+        shell: bash
+        run: |
+          if [ "${{ steps.reg_gate.outcome }}" != "failure" ]; then
+            echo "ERROR: Expected regressed PR gate to fail, got ${{ steps.reg_gate.outcome }}"
+            exit 1
+          fi
+          echo "Verified: GPAI Policy Gate blocked the regressed PR!"
+
+  derated-envelope-must-block:
+    name: Unverified Envelope Derate (Must Block Promotion)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Run GPAI Policy Gate (@v17.0.0) with derated envelope
+        id: env_gate
+        continue-on-error: true
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v17.0.0
+        with:
+          bundle: incidents/workcell_cafe_incident.tar.gz
+          baseline-outputs: outputs/baseline.jsonl
+          candidate-outputs: outputs/candidate_safe.jsonl
+          trusted-pubkey: incidents/trusted_root.pub.pem
+          old-envelope: envelopes/env_v1.json
+          new-envelope: envelopes/env_v2_derated.json
+          fail-on-envelope-block: "true"
+      - name: Assert derated envelope blocked promotion
+        shell: bash
+        run: |
+          if [ "${{ steps.env_gate.outcome }}" != "failure" ]; then
+            echo "ERROR: Expected derated envelope gate to fail, got ${{ steps.env_gate.outcome }}"
+            exit 1
+          fi
+          echo "Verified: GPAI Envelope Gate blocked unverified braking derate!"

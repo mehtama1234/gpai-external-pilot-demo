@@ -1,0 +1,15 @@
+{
+  "schema": "gpai.operating_envelope.v1",
+  "workcell_id": "café-cell-01",
+  "embodiment": "conveyor_1d",
+  "model_digest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "action_low": -2.0,
+  "action_high": 2.0,
+  "max_step_delta": 0.8,
+  "pos_min": -1.5,
+  "pos_max": 1.5,
+  "max_vel": 2.0,
+  "dt_s": 0.05,
+  "freshness_limit_ms": 100.0,
+  "fallback_action": 0.0
+}
