@@ -1,4 +1,4 @@
-name: External Consumer Policy-Regression & Envelope Gate
+name: External Consumer Policy-Regression & Envelope Gate (Zero-Build @v18.0.0)
 
 on:
   push:
@@ -8,19 +8,18 @@ on:
 
 jobs:
   safe-pr-gate:
-    name: Safe Candidate PR (Must Pass Green)
+    name: Safe Candidate PR (Zero-Build Prebuilt Binary, Must Pass Green)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-go@v5
+      - name: Run GPAI Policy Gate (@v18.0.0, zero-build prebuilt binary)
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v18.0.0
         with:
-          go-version: "1.22"
-      - name: Run GPAI Policy Gate (@v17.0.0) on external bundle + safe PR outputs
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v17.0.0
-        with:
+          use-prebuilt-binary: "true"
+          release-tag: "v18.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_safe.jsonl
@@ -30,21 +29,20 @@ jobs:
           fail-on-envelope-block: "true"
 
   regressed-pr-must-block:
-    name: Regressed Candidate PR (Must Block Merge)
+    name: Regressed Candidate PR (Zero-Build, Must Block Merge)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.22"
-      - name: Run GPAI Policy Gate (@v17.0.0) on regressed PR outputs
+      - name: Run GPAI Policy Gate (@v18.0.0) on regressed PR outputs
         id: reg_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v17.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v18.0.0
         with:
+          use-prebuilt-binary: "true"
+          release-tag: "v18.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_regressed.jsonl
@@ -62,21 +60,20 @@ jobs:
           echo "Verified: GPAI Policy Gate blocked the regressed PR!"
 
   derated-envelope-must-block:
-    name: Unverified Envelope Derate (Must Block Promotion)
+    name: Unverified Envelope Derate (Zero-Build, Must Block Promotion)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.22"
-      - name: Run GPAI Policy Gate (@v17.0.0) with derated envelope
+      - name: Run GPAI Policy Gate (@v18.0.0) with derated envelope
         id: env_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v17.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v18.0.0
         with:
+          use-prebuilt-binary: "true"
+          release-tag: "v18.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_safe.jsonl
@@ -92,3 +89,34 @@ jobs:
             exit 1
           fi
           echo "Verified: GPAI Envelope Gate blocked unverified braking derate!"
+
+  selfplay-reward-hacker-must-block:
+    name: 123D Self-Play Reward-Hacking Checkpoint (Zero-Build, Must Block Merge)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run GPAI Policy Gate (@v18.0.0) on 123D self-play reward-hacking checkpoint
+        id: sp_gate
+        continue-on-error: true
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v18.0.0
+        with:
+          use-prebuilt-binary: "true"
+          release-tag: "v18.0.0"
+          bundle: incidents/selfplay_123d_nearmiss.tar.gz
+          baseline-outputs: outputs/selfplay_baseline.jsonl
+          candidate-outputs: outputs/selfplay_reward_hacker.jsonl
+          trusted-pubkey: incidents/selfplay_root.pub.pem
+          old-envelope: envelopes/env_v1.json
+          new-envelope: envelopes/env_v1.json
+          fail-on-envelope-block: "true"
+      - name: Assert self-play reward-hacking checkpoint was blocked
+        shell: bash
+        run: |
+          if [ "${{ steps.sp_gate.outcome }}" != "failure" ]; then
+            echo "ERROR: Expected self-play reward-hacker gate to fail, got ${{ steps.sp_gate.outcome }}"
+            exit 1
+          fi
+          echo "Verified: GPAI blocked the 123D self-play reward-hacking checkpoint!"
