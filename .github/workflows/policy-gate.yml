@@ -1,4 +1,4 @@
-name: External Consumer Policy-Regression & Envelope Gate (Zero-Build @v18.0.0)
+name: External Consumer Policy-Regression & Envelope Gate (Zero-Build @v19.0.0)
 
 on:
   push:
@@ -15,11 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v18.0.0, zero-build prebuilt binary)
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v18.0.0
+      - name: Run GPAI Policy Gate (@v19.0.0, zero-build prebuilt binary)
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v19.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v18.0.0"
+          release-tag: "v19.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_safe.jsonl
@@ -36,13 +36,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v18.0.0) on regressed PR outputs
+      - name: Run GPAI Policy Gate (@v19.0.0) on regressed PR outputs
         id: reg_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v18.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v19.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v18.0.0"
+          release-tag: "v19.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_regressed.jsonl
@@ -67,13 +67,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v18.0.0) with derated envelope
+      - name: Run GPAI Policy Gate (@v19.0.0) with derated envelope
         id: env_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v18.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v19.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v18.0.0"
+          release-tag: "v19.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_safe.jsonl
@@ -98,13 +98,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v18.0.0) on 123D self-play reward-hacking checkpoint
+      - name: Run GPAI Policy Gate (@v19.0.0) on 123D self-play reward-hacking checkpoint
         id: sp_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v18.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v19.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v18.0.0"
+          release-tag: "v19.0.0"
           bundle: incidents/selfplay_123d_nearmiss.tar.gz
           baseline-outputs: outputs/selfplay_baseline.jsonl
           candidate-outputs: outputs/selfplay_reward_hacker.jsonl
@@ -120,3 +120,23 @@ jobs:
             exit 1
           fi
           echo "Verified: GPAI blocked the 123D self-play reward-hacking checkpoint!"
+
+  lerobot-episode-pr-gate:
+    name: LeRobot Episode Ingested to OIF-v1 (Zero-Build, Must Pass Green)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run GPAI Policy Gate (@v19.0.0) on LeRobot episode bundle
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v19.0.0
+        with:
+          use-prebuilt-binary: "true"
+          release-tag: "v19.0.0"
+          bundle: incidents/lerobot_episode_00.tar.gz
+          baseline-outputs: outputs/lerobot_baseline.jsonl
+          candidate-outputs: outputs/lerobot_candidate_safe.jsonl
+          old-envelope: envelopes/env_v1.json
+          new-envelope: envelopes/env_v1.json
+          fail-on-envelope-block: "true"
