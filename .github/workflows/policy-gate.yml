@@ -1,4 +1,4 @@
-name: External Consumer Policy-Regression & Envelope Gate (Zero-Python @v21.0.0)
+name: External Consumer Policy-Regression & Envelope Gate (Zero-Python @v22.0.0)
 
 on:
   push:
@@ -15,11 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v21.0.0, zero-build prebuilt binary)
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v21.0.0
+      - name: Run GPAI Policy Gate (@v22.0.0, zero-build prebuilt binary)
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v22.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v21.0.0"
+          release-tag: "v22.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_safe.jsonl
@@ -36,13 +36,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v21.0.0) on regressed PR outputs
+      - name: Run GPAI Policy Gate (@v22.0.0) on regressed PR outputs
         id: reg_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v21.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v22.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v21.0.0"
+          release-tag: "v22.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_regressed.jsonl
@@ -67,13 +67,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v21.0.0) with derated envelope
+      - name: Run GPAI Policy Gate (@v22.0.0) with derated envelope
         id: env_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v21.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v22.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v21.0.0"
+          release-tag: "v22.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_safe.jsonl
@@ -98,13 +98,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v21.0.0) on 123D self-play reward-hacking checkpoint
+      - name: Run GPAI Policy Gate (@v22.0.0) on 123D self-play reward-hacking checkpoint
         id: sp_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v21.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v22.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v21.0.0"
+          release-tag: "v22.0.0"
           bundle: incidents/selfplay_123d_nearmiss.tar.gz
           baseline-outputs: outputs/selfplay_baseline.jsonl
           candidate-outputs: outputs/selfplay_reward_hacker.jsonl
@@ -129,11 +129,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI Policy Gate (@v21.0.0) on LeRobot episode bundle
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v21.0.0
+      - name: Run GPAI Policy Gate (@v22.0.0) on LeRobot episode bundle
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v22.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v21.0.0"
+          release-tag: "v22.0.0"
           bundle: incidents/lerobot_episode_00.tar.gz
           baseline-outputs: outputs/lerobot_baseline.jsonl
           candidate-outputs: outputs/lerobot_candidate_safe.jsonl
@@ -149,13 +149,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run GPAI 2D Policy Gate (@v21.0.0) on aggressive 2D candidate
+      - name: Run GPAI 2D Policy Gate (@v22.0.0) on aggressive 2D candidate
         id: b2d_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v21.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v22.0.0
         with:
           use-prebuilt-binary: "true"
-          release-tag: "v21.0.0"
+          release-tag: "v22.0.0"
           bundle: incidents/bicycle2d_intersection.tar.gz
           baseline-outputs: outputs/bicycle2d_baseline.jsonl
           candidate-outputs: outputs/bicycle2d_candidate_bad.jsonl
@@ -177,12 +177,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run GPAI Policy Gate (@v21.0.0) 100% Zero-Python Zero-Go on Safe 1D PR (Must Pass Green)
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v21.0.0
+      - name: Run GPAI Policy Gate (@v22.0.0) 100% Zero-Python Zero-Go on Safe 1D PR (Must Pass Green)
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v22.0.0
         with:
           use-prebuilt-binary: "true"
           zero-python: "true"
-          release-tag: "v21.0.0"
+          release-tag: "v22.0.0"
           bundle: incidents/workcell_cafe_incident.tar.gz
           baseline-outputs: outputs/baseline.jsonl
           candidate-outputs: outputs/candidate_safe.jsonl
@@ -190,14 +190,14 @@ jobs:
           old-envelope: envelopes/env_v1.json
           new-envelope: envelopes/env_v1.json
           fail-on-envelope-block: "true"
-      - name: Run GPAI Policy Gate (@v21.0.0) 100% Zero-Python Zero-Go on Regressed 2D Bicycle PR (Must Block)
+      - name: Run GPAI Policy Gate (@v22.0.0) 100% Zero-Python Zero-Go on Regressed 2D Bicycle PR (Must Block)
         id: zp_b2d_gate
         continue-on-error: true
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v21.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v22.0.0
         with:
           use-prebuilt-binary: "true"
           zero-python: "true"
-          release-tag: "v21.0.0"
+          release-tag: "v22.0.0"
           bundle: incidents/bicycle2d_intersection.tar.gz
           baseline-outputs: outputs/bicycle2d_baseline.jsonl
           candidate-outputs: outputs/bicycle2d_candidate_bad.jsonl
@@ -212,4 +212,4 @@ jobs:
             echo "ERROR: Expected zero-Python 2D gate to fail, got ${{ steps.zp_b2d_gate.outcome }}"
             exit 1
           fi
-          echo "Verified: 100% Zero-Python Zero-Go gpai-policy-gate@v21.0.0 passed 1D safe PR and blocked 2D regressed PR!"
+          echo "Verified: 100% Zero-Python Zero-Go gpai-policy-gate@v22.0.0 passed 1D safe PR and blocked 2D regressed PR!"
