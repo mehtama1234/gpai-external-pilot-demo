@@ -1,0 +1,34 @@
+name: PR Gate — Real Motional nuPlan Zero-Python Policy Diff (with PR Comment)
+
+on:
+  pull_request:
+    paths:
+      - "outputs/nuplan_real_candidate.jsonl"
+      - ".github/workflows/pr-nuplan-gate.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  nuplan-zero-python-pr-gate:
+    name: Zero-Python Go 2D Policy-Regression Gate (Real nuPlan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run 100% Zero-Python Single-Binary Policy Gate (@v25.0.0) & Comment on PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v25.0.0
+        with:
+          use-prebuilt-binary: "true"
+          zero-python: "true"
+          comment-on-pr: "true"
+          release-tag: "v25.0.0"
+          bundle: incidents/nuplan_real.tar.gz
+          baseline-outputs: outputs/nuplan_real_baseline.jsonl
+          candidate-outputs: outputs/nuplan_real_candidate.jsonl
+          trusted-pubkey: incidents/real_datasets_root.pub.pem
+          old-envelope: envelopes/env_v1.json
+          new-envelope: envelopes/env_v1.json
+          fail-on-envelope-block: "true"
