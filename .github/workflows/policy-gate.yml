@@ -98,6 +98,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # The "must block" assertion below accepts any gate failure. Without this
+      # preflight, a missing input or key makes the gate fail at bundle
+      # verification and the job passes for the wrong reason. Fail loudly instead.
+      - name: Preflight - self-play gate inputs and key must exist
+        shell: bash
+        run: |
+          missing=0
+          for f in \
+            incidents/selfplay_123d_nearmiss.tar.gz \
+            outputs/selfplay_baseline.jsonl \
+            outputs/selfplay_reward_hacker.jsonl \
+            incidents/selfplay_root.pub.pem \
+            envelopes/env_v1.json; do
+            if [ ! -s "$f" ]; then
+              echo "::error file=$f::Self-play gate input missing or empty: $f"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "ERROR: Self-play gate cannot run; a 'blocked' result would be meaningless. Commit the missing files."
+            exit 1
+          fi
       - name: Run GPAI Policy Gate (@v60.0.0) on 123D self-play reward-hacking checkpoint
         id: sp_gate
         continue-on-error: true
