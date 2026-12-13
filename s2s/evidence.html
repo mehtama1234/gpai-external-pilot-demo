@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence</title>
+<link rel="stylesheet" href="kit/s2s-tokens.css">
+<link rel="stylesheet" href="kit/site.css">
+<link rel="stylesheet" href="s2s.css">
+<script src="kit/s2s-kit.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-page="evidence">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd dk"><div class="wrap">
+<a class="brand" href="index.html">GPAI PILOT · S2S</a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul class="nav" id="nav">
+<li><a href="index.html">Overview</a></li>
+<li><a href="scenario.html?g=1">Gate steps</a></li>
+<li><a href="evidence.html" aria-current="page">Evidence</a></li>
+<li><a href="../README.md">README</a></li>
+</ul></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Honesty checks · README vs code</p>
+<h1>What the README said, <em>what the code does</em></h1>
+<p class="lead">Three places where the docs and the workflows disagreed. The live table re-runs the checks against the files you are serving.</p>
+<div class="tb" data-tb="S2S-GPAI-EV" data-rev="A" data-scale="NTS" data-status="LIVE · FILES" style="margin-top:24px"></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+<h2>Live <em>checks</em></h2>
+<div id="ev-live" style="margin-top:24px" aria-live="polite"></div>
+<h2 style="margin-top:56px">Catches</h2>
+<div class="grid g3" style="margin-top:24px">
+<article class="card catch"><p class="eyebrow">Catch 1 · Corrected</p><h3>Stale action tag</h3>
+<p><code>README.md:6</code> pinned <code>gpai-policy-gate@v17.0.0</code>. Every gate step uses <code>@v60.0.0</code>, e.g. <code>.github/workflows/policy-gate.yml:19</code> and <code>.github/workflows/pr-nuplan-gate.yml:22</code>.</p></article>
+<article class="card catch"><p class="eyebrow">Catch 2 · Corrected</p><h3>Three scenarios listed, twelve run</h3>
+<p><code>README.md:11-14</code> listed 3 scenarios. The workflows declare 12 gate steps across 9 jobs: <code>policy-gate.yml:10,31,62,93,124,144,175,217</code> and <code>pr-nuplan-gate.yml:14</code>.</p></article>
+<article class="card catch"><p class="eyebrow">Catch 3 · Open, code not docs</p><h3>Self-play job points at absent files</h3>
+<p><code>.github/workflows/policy-gate.yml:109-111</code> reads <code>outputs/selfplay_baseline.jsonl</code>, <code>outputs/selfplay_reward_hacker.jsonl</code> and <code>incidents/selfplay_root.pub.pem</code>. None are committed, so that job’s “must block” may pass for the wrong reason. Left unchanged: it is a workflow fix, not a docs fix.</p></article>
+</div>
+<h2 style="margin-top:56px">Corrected</h2>
+<ul>
+<li>README action tag updated from <code>@v17.0.0</code> to <code>@v60.0.0</code> (catch 1).</li>
+<li>README now says the three listed scenarios are a subset and points to all gate steps in the workflows (catch 2).</li>
+</ul>
+<p class="cap">Docs-only commit: “docs: correct README claims to match code”.</p>
+</div></section>
+</main>
+<footer class="ft dk"><div class="wrap">
+<p class="mono" style="margin:0">Read-only view of this repo’s files. Nothing is sent anywhere.</p>
+<p class="mono" style="margin:0">Data: <a href="../s2s/data/manifest.json">manifest.json</a> · built by <a href="build-manifest.mjs">build-manifest.mjs</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* S2S pages for this repo: fonts + small additions on top of kit/site.css */
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(fonts/inter-tight-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(fonts/inter-tight-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+.cap{font-size:13px}
+.eyebrow{font-size:13px}
+th{font-size:13px}
+.hero{padding:40px 0 56px}
+.hero-grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1100px){.hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:end}}
+.hero h1{font-size:clamp(34px,4vw,54px)}
+.legend li{font-size:15px}
+.tb{max-width:420px}
+.badge{display:inline-block;font:500 13px/1 'JetBrains Mono',monospace;padding:6px 8px;border:1.5px solid #211a16;border-radius:6px;white-space:nowrap}
+.badge.block{border-color:#9b4019;color:#9b4019}
+.badge.ghost{border-style:dashed;border-color:#8f7d69;color:#54493f}
+.ghostval{display:inline-flex;align-items:center;gap:8px;color:#54493f;font:13px 'JetBrains Mono',monospace}
+.ghostval i{display:inline-block;width:28px;height:14px;border:1.5px dashed #8f7d69;border-radius:3px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 7L7 -1' stroke='%238f7d69'/%3E%3C/svg%3E")}
+.state{margin:16px 0}
+.state[data-kind=error]{border-color:#9b4019}
+.missing{color:#9b4019;font-weight:500}
+.plot svg{width:100%;height:auto;display:block}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px}
+.kv dt{font:500 13px 'JetBrains Mono',monospace;color:#54493f}
+.kv dd{margin:0;overflow-wrap:anywhere}
+code,.path{font:13px 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.catch{border-left:3px solid #9b4019;padding-left:16px}
+.catch p{margin:6px 0}
+td{overflow-wrap:break-word}
+.path,td.path{overflow-wrap:anywhere}
+.plot svg{max-width:100%}
+@media (max-width:719px){.tbl-wrap table,.tbl-wrap tbody,.tbl-wrap tr,.tbl-wrap td{display:block;width:100%}.tbl-wrap thead{display:none}.tbl-wrap tr{border-bottom:1px solid #dccfba;padding:8px 0}.tbl-wrap td{border:0;padding:4px 12px}.tbl-wrap td[data-h]::before{content:attr(data-h);display:block;font:500 13px 'JetBrains Mono',monospace;color:#54493f;text-transform:uppercase;letter-spacing:.06em}}
+#floor{max-width:1000px;margin:0 auto}
+.legend .tm{font-size:13px}
