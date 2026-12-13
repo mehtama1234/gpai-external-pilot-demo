@@ -1,0 +1,686 @@
+{
+  "schema": "s2s.gpai-external-pilot-demo.manifest.v1",
+  "generatedFrom": [
+    ".github/workflows/policy-gate.yml",
+    ".github/workflows/pr-nuplan-gate.yml"
+  ],
+  "gates": [
+    {
+      "n": 1,
+      "id": "safe-pr-gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "safe-pr-gate",
+      "jobLine": 10,
+      "step": "Run GPAI Policy Gate (@v60.0.0, zero-build prebuilt binary)",
+      "stepLine": 18,
+      "tag": "v60.0.0",
+      "actionLine": 19,
+      "expects": "pass",
+      "refs": {
+        "bundle": {
+          "path": "incidents/workcell_cafe_incident.tar.gz",
+          "line": 23,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/baseline.jsonl",
+          "line": 24,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/candidate_safe.jsonl",
+          "line": 25,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/trusted_root.pub.pem",
+          "line": 26,
+          "exists": true
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 27,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 28,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 2,
+      "id": "regressed-pr-must-block.reg_gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "regressed-pr-must-block",
+      "jobLine": 31,
+      "step": "Run GPAI Policy Gate (@v60.0.0) on regressed PR outputs",
+      "stepLine": 39,
+      "tag": "v60.0.0",
+      "actionLine": 42,
+      "expects": "block",
+      "refs": {
+        "bundle": {
+          "path": "incidents/workcell_cafe_incident.tar.gz",
+          "line": 46,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/baseline.jsonl",
+          "line": 47,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/candidate_regressed.jsonl",
+          "line": 48,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/trusted_root.pub.pem",
+          "line": 49,
+          "exists": true
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 50,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 51,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 3,
+      "id": "derated-envelope-must-block.env_gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "derated-envelope-must-block",
+      "jobLine": 62,
+      "step": "Run GPAI Policy Gate (@v60.0.0) with derated envelope",
+      "stepLine": 70,
+      "tag": "v60.0.0",
+      "actionLine": 73,
+      "expects": "block",
+      "refs": {
+        "bundle": {
+          "path": "incidents/workcell_cafe_incident.tar.gz",
+          "line": 77,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/baseline.jsonl",
+          "line": 78,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/candidate_safe.jsonl",
+          "line": 79,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/trusted_root.pub.pem",
+          "line": 80,
+          "exists": true
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 81,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v2_derated.json",
+          "line": 82,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 4,
+      "id": "selfplay-reward-hacker-must-block.sp_gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "selfplay-reward-hacker-must-block",
+      "jobLine": 93,
+      "step": "Run GPAI Policy Gate (@v60.0.0) on 123D self-play reward-hacking checkpoint",
+      "stepLine": 101,
+      "tag": "v60.0.0",
+      "actionLine": 104,
+      "expects": "block",
+      "refs": {
+        "bundle": {
+          "path": "incidents/selfplay_123d_nearmiss.tar.gz",
+          "line": 108,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/selfplay_baseline.jsonl",
+          "line": 109,
+          "exists": false
+        },
+        "candidate-outputs": {
+          "path": "outputs/selfplay_reward_hacker.jsonl",
+          "line": 110,
+          "exists": false
+        },
+        "trusted-pubkey": {
+          "path": "incidents/selfplay_root.pub.pem",
+          "line": 111,
+          "exists": false
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 112,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 113,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 5,
+      "id": "lerobot-episode-pr-gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "lerobot-episode-pr-gate",
+      "jobLine": 124,
+      "step": "Run GPAI Policy Gate (@v60.0.0) on LeRobot episode bundle",
+      "stepLine": 132,
+      "tag": "v60.0.0",
+      "actionLine": 133,
+      "expects": "pass",
+      "refs": {
+        "bundle": {
+          "path": "incidents/lerobot_episode_00.tar.gz",
+          "line": 137,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/lerobot_baseline.jsonl",
+          "line": 138,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/lerobot_candidate_safe.jsonl",
+          "line": 139,
+          "exists": true
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 140,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 141,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 6,
+      "id": "bicycle2d-intersection-pr-gate.b2d_gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "bicycle2d-intersection-pr-gate",
+      "jobLine": 144,
+      "step": "Run GPAI 2D Policy Gate (@v60.0.0) on aggressive 2D candidate",
+      "stepLine": 152,
+      "tag": "v60.0.0",
+      "actionLine": 155,
+      "expects": "block",
+      "refs": {
+        "bundle": {
+          "path": "incidents/bicycle2d_intersection.tar.gz",
+          "line": 159,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/bicycle2d_baseline.jsonl",
+          "line": 160,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/bicycle2d_candidate_bad.jsonl",
+          "line": 161,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/bicycle2d_root.pub.pem",
+          "line": 162,
+          "exists": true
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 163,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 164,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 7,
+      "id": "zero-python-zero-go-single-binary",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "zero-python-zero-go-single-binary",
+      "jobLine": 175,
+      "step": "Run GPAI Policy Gate (@v60.0.0) 100% Zero-Python Zero-Go on Safe 1D PR (Must Pass Green)",
+      "stepLine": 180,
+      "tag": "v60.0.0",
+      "actionLine": 181,
+      "expects": "pass",
+      "refs": {
+        "bundle": {
+          "path": "incidents/workcell_cafe_incident.tar.gz",
+          "line": 186,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/baseline.jsonl",
+          "line": 187,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/candidate_safe.jsonl",
+          "line": 188,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/trusted_root.pub.pem",
+          "line": 189,
+          "exists": true
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 190,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 191,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 8,
+      "id": "zero-python-zero-go-single-binary.zp_b2d_gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "zero-python-zero-go-single-binary",
+      "jobLine": 175,
+      "step": "Run GPAI Policy Gate (@v60.0.0) 100% Zero-Python Zero-Go on Regressed 2D Bicycle PR (Must Block)",
+      "stepLine": 193,
+      "tag": "v60.0.0",
+      "actionLine": 196,
+      "expects": "block",
+      "refs": {
+        "bundle": {
+          "path": "incidents/bicycle2d_intersection.tar.gz",
+          "line": 201,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/bicycle2d_baseline.jsonl",
+          "line": 202,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/bicycle2d_candidate_bad.jsonl",
+          "line": 203,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/bicycle2d_root.pub.pem",
+          "line": 204,
+          "exists": true
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 205,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 206,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 9,
+      "id": "real-public-datasets-zero-python-gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "real-public-datasets-zero-python-gate",
+      "jobLine": 217,
+      "step": "Real Motional nuPlan (.bin) Safe Baseline (Must Pass Green, Zero-Python)",
+      "stepLine": 222,
+      "tag": "v60.0.0",
+      "actionLine": 223,
+      "expects": "pass",
+      "refs": {
+        "bundle": {
+          "path": "incidents/nuplan_real.tar.gz",
+          "line": 228,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/nuplan_real_baseline.jsonl",
+          "line": 229,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/nuplan_real_baseline.jsonl",
+          "line": 230,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/real_datasets_root.pub.pem",
+          "line": 231,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 10,
+      "id": "real-public-datasets-zero-python-gate",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "real-public-datasets-zero-python-gate",
+      "jobLine": 217,
+      "step": "Real F1TENTH Monza Safe Baseline (Must Pass Green, Zero-Python)",
+      "stepLine": 232,
+      "tag": "v60.0.0",
+      "actionLine": 233,
+      "expects": "pass",
+      "refs": {
+        "bundle": {
+          "path": "incidents/f1tenth_monza.tar.gz",
+          "line": 238,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/f1tenth_monza_baseline.jsonl",
+          "line": 239,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/f1tenth_monza_baseline.jsonl",
+          "line": 240,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/real_datasets_root.pub.pem",
+          "line": 241,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 11,
+      "id": "real-public-datasets-zero-python-gate.tum_bad",
+      "workflow": ".github/workflows/policy-gate.yml",
+      "job": "real-public-datasets-zero-python-gate",
+      "jobLine": 217,
+      "step": "Real 153 km/h TUM Berlin 2019 Regressed Candidate (Must Block, Zero-Python)",
+      "stepLine": 242,
+      "tag": "v60.0.0",
+      "actionLine": 245,
+      "expects": "block",
+      "refs": {
+        "bundle": {
+          "path": "incidents/tum_berlin2019.tar.gz",
+          "line": 250,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/tum_berlin2019_baseline.jsonl",
+          "line": 251,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/tum_berlin2019_regressed.jsonl",
+          "line": 252,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/real_datasets_root.pub.pem",
+          "line": 253,
+          "exists": true
+        }
+      }
+    },
+    {
+      "n": 12,
+      "id": "nuplan-zero-python-pr-gate",
+      "workflow": ".github/workflows/pr-nuplan-gate.yml",
+      "job": "nuplan-zero-python-pr-gate",
+      "jobLine": 14,
+      "step": "Run 100% Zero-Python Single-Binary Policy Gate (@v60.0.0) & Comment on PR",
+      "stepLine": 19,
+      "tag": "v60.0.0",
+      "actionLine": 22,
+      "expects": "pass",
+      "refs": {
+        "bundle": {
+          "path": "incidents/nuplan_real.tar.gz",
+          "line": 28,
+          "exists": true
+        },
+        "baseline-outputs": {
+          "path": "outputs/nuplan_real_baseline.jsonl",
+          "line": 29,
+          "exists": true
+        },
+        "candidate-outputs": {
+          "path": "outputs/nuplan_real_candidate.jsonl",
+          "line": 30,
+          "exists": true
+        },
+        "trusted-pubkey": {
+          "path": "incidents/real_datasets_root.pub.pem",
+          "line": 31,
+          "exists": true
+        },
+        "old-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 32,
+          "exists": true
+        },
+        "new-envelope": {
+          "path": "envelopes/env_v1.json",
+          "line": 33,
+          "exists": true
+        }
+      }
+    }
+  ],
+  "bundles": [
+    {
+      "path": "incidents/bicycle2d_intersection.tar.gz",
+      "bytes": 1427,
+      "members": [
+        {
+          "name": "MANIFEST.sha256.json",
+          "size": 986
+        },
+        {
+          "name": "MANIFEST.sig",
+          "size": 89
+        },
+        {
+          "name": "envelope.json",
+          "size": 535
+        },
+        {
+          "name": "trace.jsonl",
+          "size": 2094
+        }
+      ],
+      "signed": true
+    },
+    {
+      "path": "incidents/f1tenth_monza.tar.gz",
+      "bytes": 4406,
+      "members": [
+        {
+          "name": "MANIFEST.sha256.json",
+          "size": 988
+        },
+        {
+          "name": "MANIFEST.sig",
+          "size": 89
+        },
+        {
+          "name": "envelope.json",
+          "size": 561
+        },
+        {
+          "name": "trace.jsonl",
+          "size": 15173
+        }
+      ],
+      "signed": true
+    },
+    {
+      "path": "incidents/lerobot_episode_00.tar.gz",
+      "bytes": 1260,
+      "members": [
+        {
+          "name": "MANIFEST.sha256.json",
+          "size": 960
+        },
+        {
+          "name": "envelope.json",
+          "size": 429
+        },
+        {
+          "name": "trace.jsonl",
+          "size": 2096
+        }
+      ],
+      "signed": false
+    },
+    {
+      "path": "incidents/nuplan_real.tar.gz",
+      "bytes": 3868,
+      "members": [
+        {
+          "name": "MANIFEST.sha256.json",
+          "size": 988
+        },
+        {
+          "name": "MANIFEST.sig",
+          "size": 89
+        },
+        {
+          "name": "envelope.json",
+          "size": 542
+        },
+        {
+          "name": "trace.jsonl",
+          "size": 14599
+        }
+      ],
+      "signed": true
+    },
+    {
+      "path": "incidents/selfplay_123d_nearmiss.tar.gz",
+      "bytes": 2719,
+      "members": [
+        {
+          "name": "MANIFEST.sha256.json",
+          "size": 963
+        },
+        {
+          "name": "MANIFEST.sig",
+          "size": 89
+        },
+        {
+          "name": "envelope.json",
+          "size": 504
+        },
+        {
+          "name": "trace.jsonl",
+          "size": 8583
+        }
+      ],
+      "signed": true
+    },
+    {
+      "path": "incidents/tum_berlin2019.tar.gz",
+      "bytes": 5002,
+      "members": [
+        {
+          "name": "MANIFEST.sha256.json",
+          "size": 988
+        },
+        {
+          "name": "MANIFEST.sig",
+          "size": 89
+        },
+        {
+          "name": "envelope.json",
+          "size": 590
+        },
+        {
+          "name": "trace.jsonl",
+          "size": 15717
+        }
+      ],
+      "signed": true
+    },
+    {
+      "path": "incidents/workcell_cafe_incident.tar.gz",
+      "bytes": 1434,
+      "members": [
+        {
+          "name": "MANIFEST.sha256.json",
+          "size": 690
+        },
+        {
+          "name": "MANIFEST.sig",
+          "size": 89
+        },
+        {
+          "name": "envelope.json",
+          "size": 489
+        },
+        {
+          "name": "trace.jsonl",
+          "size": 2785
+        }
+      ],
+      "signed": true
+    }
+  ],
+  "outputs": [
+    "outputs/baseline.jsonl",
+    "outputs/bicycle2d_baseline.jsonl",
+    "outputs/bicycle2d_candidate_bad.jsonl",
+    "outputs/candidate_regressed.jsonl",
+    "outputs/candidate_safe.jsonl",
+    "outputs/f1tenth_monza_baseline.jsonl",
+    "outputs/f1tenth_monza_regressed.jsonl",
+    "outputs/lerobot_baseline.jsonl",
+    "outputs/lerobot_candidate_safe.jsonl",
+    "outputs/nuplan_real_baseline.jsonl",
+    "outputs/nuplan_real_candidate.jsonl",
+    "outputs/nuplan_real_regressed.jsonl",
+    "outputs/tum_berlin2019_baseline.jsonl",
+    "outputs/tum_berlin2019_regressed.jsonl"
+  ],
+  "envelopes": [
+    "envelopes/env_v1.json",
+    "envelopes/env_v2_derated.json"
+  ],
+  "pubkeys": [
+    "incidents/bicycle2d_root.pub.pem",
+    "incidents/real_datasets_root.pub.pem",
+    "incidents/trusted_root.pub.pem"
+  ]
+}
