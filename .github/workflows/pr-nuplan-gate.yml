@@ -16,15 +16,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run 100% Zero-Python Single-Binary Policy Gate (@v60.0.0) & Comment on PR
+      - name: Run 100% Zero-Python Single-Binary Policy Gate (@v65.0.0) & Comment on PR
         env:
           GH_TOKEN: ${{ github.token }}
-        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v60.0.0
+        uses: mehtama1234/governed-physical-ai-platform/.github/actions/gpai-policy-gate@v65.0.0
         with:
           use-prebuilt-binary: "true"
           zero-python: "true"
           comment-on-pr: "true"
-          release-tag: "v60.0.0"
+          release-tag: "v65.0.0"
           bundle: incidents/nuplan_real.tar.gz
           baseline-outputs: outputs/nuplan_real_baseline.jsonl
           candidate-outputs: outputs/nuplan_real_candidate.jsonl
