@@ -1,4 +1,4 @@
-/* S2S pages: every number below is read at runtime from this repo's own files. */
+/* Guide pages: every number below is read at runtime from this repo's own files. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -34,14 +34,14 @@
     }
     run();
   }
-  var manifest = function () { return fetchText('s2s/data/manifest.json').then(JSON.parse); };
+  var manifest = function () { return fetchText('guide/data/manifest.json').then(JSON.parse); };
   function badge(x) { return x === 'block' ? '<span class="badge block">must block</span>' : '<span class="badge">must pass</span>'; }
   function lnk(path, line) { return '<code>' + esc(path) + (line ? ':' + line : '') + '</code>'; }
 
   function chrome() {
     var btn = $('.menu-btn'), nav = $('#nav');
     if (btn && nav) btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); btn.textContent = o ? 'Close' : 'Menu'; });
-    $$('[data-tb]').forEach(function (el) { var d = el.dataset; el.innerHTML = S2S.svg('titleblock', { dwg: d.tb, rev: d.rev || 'A', scale: d.scale || 'NTS', status: d.status || 'LIVE', w: 420 }); });
+    $$('[data-tb]').forEach(function (el) { var d = el.dataset; el.innerHTML = Guide.svg('titleblock', { dwg: d.tb, rev: d.rev || 'A', scale: d.scale || 'NTS', status: d.status || 'LIVE', w: 420 }); });
   }
 
   /* ---------- index ---------- */
@@ -61,7 +61,7 @@
       { n: '02', label: 'Action tag', value: tags.join(', '), x: 60, y: 30, z: 50, dx: 80, dy: -34, len: 14 },
       { n: '03', label: 'Signed bundles', value: signed + ' of ' + m.bundles.length + ' carry MANIFEST.sig', x: 72, y: 54, z: 14, dx: 90, dy: 30, len: 14 }
     ];
-    return S2S.floor({ cols: 3, G: 110, rows: rows, leaders: leaders, padTop: 100, extraR: 330,
+    return Guide.floor({ cols: 3, G: 110, rows: rows, leaders: leaders, padTop: 100, extraR: 330,
       alt: 'Scale model of this repo: bundles, outputs and envelopes feed the policy gate (in focus, rust). A dashed ghost marks CI verdicts, which are not wired.' });
   }
   function heroLegend(m) {
@@ -113,7 +113,7 @@
     var n = +(new URLSearchParams(location.search).get('g') || 1);
     panel($('#sc-head'), 'gate step ' + n, manifest, function (m) { return !m.gates.some(function (g) { return g.n === n; }); }, function (m, el) {
       var g = m.gates.filter(function (x) { return x.n === n; })[0];
-      document.title = 'Gate ' + n + ' · ' + g.job + ' · S2S';
+      document.title = 'Gate ' + n + ' · ' + g.job + ' · Guide';
       el.innerHTML = '<p class="eyebrow">Gate step ' + g.n + ' of ' + m.gates.length + '</p><h1>' + esc(g.job) + ' <em>' + (g.expects === 'block' ? 'must block' : 'must pass') + '</em></h1><p class="lead">' + esc(g.step || '') + '</p>' +
         '<dl class="kv" style="margin-top:24px"><dt>Declared in</dt><dd>' + lnk(g.workflow, g.stepLine) + '</dd><dt>Action tag</dt><dd>' + esc(g.tag) + ' ' + lnk(g.workflow, g.actionLine) + '</dd>' +
         Object.keys(g.refs).map(function (k) { var r = g.refs[k]; return '<dt>' + esc(k) + '</dt><dd>' + lnk(r.path) + (r.exists ? '' : ' <span class="missing">not in repo</span>') + '</dd>'; }).join('') +
