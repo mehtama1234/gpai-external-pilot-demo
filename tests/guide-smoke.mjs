@@ -1,4 +1,4 @@
-// Playwright smoke test for the S2S pages. Run: node tests/s2s-smoke.mjs
+// Playwright smoke test for the Guide pages. Run: node tests/guide-smoke.mjs
 // Serves the repo root, opens each page at 1440 and 390 wide, checks 0 console
 // errors, no horizontal scroll, and drives the four states (loading, empty,
 // error + retry, populated) by intercepting the real data requests.
@@ -17,7 +17,7 @@ const server = createServer(async (req, res) => {
   try { const b = await readFile(join(ROOT, p.endsWith('/') ? p + 'index.html' : p)); res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(b); }
   catch { res.writeHead(404); res.end('not found'); }
 }).listen(0);
-const base = `http://127.0.0.1:${server.address().port}/s2s/`;
+const base = `http://127.0.0.1:${server.address().port}/guide/`;
 const PAGES = ['index.html', 'scenario.html?g=1', 'scenario.html?g=3', 'scenario.html?g=9', 'evidence.html'];
 let fails = 0;
 const check = (ok, msg) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (!ok) fails++; };
@@ -44,7 +44,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   let mode = 'hold', release;
   const held = new Promise((r) => { release = r; });
-  await page.route('**/s2s/data/manifest.json', async (route) => {
+  await page.route('**/guide/data/manifest.json', async (route) => {
     if (mode === 'hold') { await held; return route.continue(); }
     if (mode === 'fail') return route.fulfill({ status: 500, body: 'boom' });
     if (mode === 'empty') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ gates: [], bundles: [], outputs: [], envelopes: [] }) });
@@ -68,4 +68,4 @@ try {
   server.close();
 }
 if (fails) { console.error(`${fails} check(s) failed`); process.exit(1); }
-console.log('all S2S smoke checks passed');
+console.log('all Guide smoke checks passed');

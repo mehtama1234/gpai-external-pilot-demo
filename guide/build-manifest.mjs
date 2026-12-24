@@ -1,5 +1,5 @@
-// Builds s2s/data/manifest.json from the repo's real CI workflows and file tree.
-// No dependencies. Run: node s2s/build-manifest.mjs  (add --check to fail if stale)
+// Builds guide/data/manifest.json from the repo's real CI workflows and file tree.
+// No dependencies. Run: node guide/build-manifest.mjs  (add --check to fail if stale)
 import { readFileSync, readdirSync, existsSync, writeFileSync, statSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
@@ -72,7 +72,7 @@ const bundles = readdirSync(join(ROOT, 'incidents')).filter((f) => f.endsWith('.
 const listDir = (d, re) => readdirSync(join(ROOT, d)).filter((f) => re.test(f)).sort().map((f) => `${d}/${f}`);
 
 const manifest = {
-  schema: 's2s.gpai-external-pilot-demo.manifest.v1',
+  schema: 'guide.gpai-external-pilot-demo.manifest.v1',
   generatedFrom: files.map((f) => `.github/workflows/${f}`),
   gates,
   bundles,
@@ -81,10 +81,10 @@ const manifest = {
   pubkeys: listDir('incidents', /\.pem$/),
 };
 const json = JSON.stringify(manifest, null, 2) + '\n';
-const target = join(ROOT, 's2s/data/manifest.json');
+const target = join(ROOT, 'guide/data/manifest.json');
 if (process.argv.includes('--check')) {
   const cur = existsSync(target) ? readFileSync(target, 'utf8') : '';
-  if (cur !== json) { console.error('s2s/data/manifest.json is stale: run node s2s/build-manifest.mjs'); process.exit(1); }
+  if (cur !== json) { console.error('guide/data/manifest.json is stale: run node guide/build-manifest.mjs'); process.exit(1); }
   console.log('manifest up to date');
 } else {
   writeFileSync(target, json);

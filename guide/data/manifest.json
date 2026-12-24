@@ -1,5 +1,5 @@
 {
-  "schema": "s2s.gpai-external-pilot-demo.manifest.v1",
+  "schema": "guide.gpai-external-pilot-demo.manifest.v1",
   "generatedFrom": [
     ".github/workflows/policy-gate.yml",
     ".github/workflows/pr-nuplan-gate.yml"
